@@ -131,3 +131,15 @@ docker build -t coldchain-backend:latest ./backend
 - Set a strong `APP_JWT_SECRET`.
 - Restrict CORS to your deployed frontend domain (see backend `CorsConfig`).
 
+
+
+## Architecture / Arquitectura
+
+```mermaid
+flowchart LR
+  U[Angular UI] -->|REST + JWT| A[Spring Boot API]
+  A --> J[JPA]
+  J --> D[(PostgreSQL / H2)]
+```
+
+This demonstration models shipments and temperature readings. The documented demo uses manually added readings; it does not establish that physical sensor hardware is connected.
